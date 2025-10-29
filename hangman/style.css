@@ -1,0 +1,150 @@
+/*
+ * CSS stylesheet for the Hangman game.  
+ *  
+ * The design is kept simple and responsive. The container centers the game area  
+ * on the page. The hangman drawing uses a monospace font to ensure the ASCII  
+ * art lines up correctly.  
+ */
+
+body {
+  background-color: #f8f9fa;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px 30px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.hangman {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 18px;
+  margin-bottom: 20px;
+  white-space: pre;
+}
+
+/* Container for the hangman figure.  
+   We use a grid layout (3 columns x 3 rows) so that arms sit to the sides of the body.  
+   Each cell is 80px by 80px, and body parts are centered within their grid cell. */
+/* Container for the hangman figure. The layout is a simple 3×3 grid so the
+   head appears above the body, the arms extend out to either side and the
+   legs sit at the bottom. We use larger cells (100×100px) to make the
+   stick‑figure clearer. */
+.hangman-container {
+  display: grid;
+  grid-template-columns: 100px 100px 100px;
+  grid-template-rows: 100px 100px 100px;
+  justify-content: center;
+  align-items: end;
+  margin: 0 auto 20px auto;
+  width: 300px;
+  height: 300px;
+  position: relative;
+}
+
+/* Individual body part images.  
+   Hidden by default; they will be revealed one by one when the user makes mistakes. */
+/* Individual body part images are hidden by default and revealed as the
+   player makes mistakes. Each part scales to fit within its 100×100 cell. */
+.hangman-container .part {
+  width: 100px;
+  height: 100px;
+  display: none;
+  object-fit: contain;
+  justify-self: center;
+  align-self: end;
+}
+
+/* Position each body part in the appropriate grid cell */
+.hangman-container .head {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.hangman-container .body {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.hangman-container .arm-left {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+.hangman-container .arm-right {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+.hangman-container .leg-left {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+.hangman-container .leg-right {
+  grid-column: 3 / 4;
+  grid-row: 3 / 4;
+}
+.hangman-container .alt-head {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+
+.word-display {
+  font-size: 32px;
+  letter-spacing: 8px;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.input-section {
+  margin-bottom: 20px;
+}
+
+#letterInput {
+  padding: 8px;
+  font-size: 18px;
+  width: 60px;
+  text-transform: lowercase;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 16px;
+  margin-left: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  background-color: #007bff;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.message {
+  font-size: 20px;
+  min-height: 24px;
+  margin-bottom: 20px;
+}
+
+.restart {
+  background-color: #28a745;
+}
+
+.restart:hover {
+  background-color: #218838;
+}

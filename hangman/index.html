@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urkatuta Jokoa (Hangman)</title>
+  <!-- Link to external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Urkatuta&nbsp;Jokoa</h1>
+    <!-- Hangman figure container.  
+         The images for each body part are positioned in a grid so that the resulting figure resembles a person.
+         All parts are hidden initially and revealed as the user makes incorrect guesses. -->
+    <div id="hangmanContainer" class="hangman-container">
+      <!-- head (primary) -->
+      <img id="part0" class="part head" src="assets/burua.jpg" alt="Burua" />
+      <!-- body -->
+      <img id="part1" class="part body" src="assets/gorputza.jpg" alt="Gorputza" />
+      <!-- left arm: use eskua2 so that the hand points outward and the shoulder sits near the body -->
+      <img id="part2" class="part arm-left" src="assets/eskua2.jpg" alt="Eskua Ezker" />
+      <!-- right arm: use eskua1 so that the hand points outward and the shoulder sits near the body -->
+      <img id="part3" class="part arm-right" src="assets/eskua1.jpg" alt="Eskua Esku" />
+      <!-- left leg: use hanka2 so that the leg attaches near the body and the foot extends outward -->
+      <img id="part4" class="part leg-left" src="assets/hanka2.jpg" alt="Hanka Ezker" />
+      <!-- right leg: use hanka1 so that the leg attaches near the body and the foot extends outward -->
+      <img id="part5" class="part leg-right" src="assets/hanka1.jpg" alt="Hanka Esku" />
+      <!-- alternate head for final mistake -->
+      <img id="part6" class="part alt-head" src="assets/burua2.jpg" alt="Burua 2" />
+    </div>
+    <!-- Display the current state of the secret word -->
+    <div id="wordDisplay" class="word-display"></div>
+    <!-- Input section for guessing letters.  The label has been removed to
+         reduce clutter; instead the input uses a placeholder to hint what
+         the user should do. -->
+    <div class="input-section">
+      <input type="text" id="letterInput" maxlength="1" autocomplete="off" placeholder="Sartu letra" />
+      <button id="guessBtn">Asmatu</button>
+    </div>
+    <!-- Area to show messages (errors, win/lose) -->
+    <p id="message" class="message"></p>
+    <!-- Button to restart the game, hidden by default -->
+    <button id="restartBtn" class="restart" style="display: none;">Joko&nbsp;Berria</button>
+  </div>
+  <!-- Include the game logic -->
+  <script src="script.js"></script>
+</body>
+</html>
